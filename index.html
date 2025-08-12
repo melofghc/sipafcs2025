@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Busca de Participantes SIPAFCS</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container py-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-4">SIPAFCS - Equipe</h1>
+            </div>
+        </div>
+        
+        <div class="row">
+            <!-- Área de busca (agora primeira e mais proeminente) -->
+            <div class="col-lg-7 mb-4">
+                <div class="card shadow search-panel">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="card-title h5 mb-0 text-center">
+                            <i class="fas fa-users me-2"></i>Membros da equipe
+                        </h2>
+                    </div>
+                    <div class="card-body">                       
+                        <div class="search-container">
+                            <div class="input-wrapper">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="searchInput" class="form-control" placeholder="Digite o nome do participante...">
+                            </div>
+                            <button id="searchButton" class="search-button">
+                                <span class="button-text">Buscar</span>
+                            </button>
+                        </div>
+                    
+                        <!-- Área de resultados da busca -->
+                        <div id="searchResults">
+                            <h3 class="h5 border-bottom pb-2 mb-3">Resultados da busca</h3>
+                            <div id="resultsContent" class="search-results-area overflow-auto"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Área de programação (agora secundária) -->
+            <div class="col-lg-5">
+                <div class="card shadow">
+                    <div class="card-header bg-secondary text-white">
+                        <h2 class="card-title h5 mb-0 text-center">
+                            <i class="fas fa-calendar-alt me-2"></i>Programação
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group mb-3">
+                            <select id="dayFilter" class="form-select">
+                                <option value="dia1" selected>27/08</option>
+                                <option value="dia2">28/08</option>
+                                <option value="dia3">29/08</option>
+                            </select>
+                            <select id="shiftFilter" class="form-select">
+                                <option value="manha" selected>Manhã</option>
+                                <option value="tarde">Tarde</option>
+                            </select>
+                            <button id="filterButton" class="btn btn-secondary">
+                                <i class="fas fa-filter"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Área de resultados das atividades -->
+                        <div id="activitiesResults">
+                            <h3 class="h6 border-bottom pb-2 mb-3">Atividades</h3>
+                            <div id="activitiesContent" class="row g-3 activities-compact"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modal Bootstrap para exibir detalhes da equipe -->
+        <div class="modal fade" id="teamModal" tabindex="-1" aria-labelledby="teamModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalTitle"></h5>
+                    </div>
+                    <div class="modal-body">
+                        <div id="modalScheduleTime" class="text-muted mb-3"></div>
+                        <h6 class="border-bottom pb-2 mb-3">Equipe Responsável:</h6>
+                        <ul id="teamList" class="list-group list-group-flush"></ul>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
